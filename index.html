@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wormsurve - Worm Survival</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <header>
+            <h1>WORMSURVE</h1>
+            <p>Worm Survival • Queue (FIFO)</p>
+        </header>
+
+        <section class="game-layout">
+
+            <div class="board-section">
+                <canvas id="gameCanvas"
+                    width="600" height="360">
+                </canvas>
+
+                <div class="controls">
+                    <button id="startBtn">START GAME</button>
+                    <button id="restartBtn">RESTART</button>
+                </div>
+            </div>
+
+            <aside class="status">
+                <h2>STATUS</h2>
+
+                <div class="timer">
+                    <span id="timer">01:00</span>
+                </div>
+
+                <p>Balls: <span id="score">0</span></p>
+                <p>Length: <span id="length">5</span></p>
+                <p>Walls: <span id="walls">0</span></p>
+
+                <h3>BODY QUEUE (FIFO)</h3>
+                <div id="queue">TAIL → BODY → HEAD</div>
+
+                <p id="message">Press START GAME to play!</p>
+            </aside>
+
+        </section>
+
+        <footer>
+            Use arrow keys or WASD to control your worm.
+            Collect food and avoid walls!
+        </footer>
+
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
