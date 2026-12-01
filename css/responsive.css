@@ -1,0 +1,78 @@
+/* Tablet */
+@media (max-width: 920px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .status-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .panel-heading,
+    .status-message,
+    .queue-section {
+        grid-column: 1 / -1;
+    }
+
+    .timer-card {
+        height: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    body {
+        padding: 10px 12px 18px;
+    }
+
+    .app-shell {
+        gap: 12px;
+    }
+
+    .app-header {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .brand-text h1 {
+        font-size: 1.05rem;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .board-panel {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .overlay-title {
+        font-size: 1.35rem;
+    }
+
+    .overlay-desc {
+        font-size: 0.8rem;
+    }
+
+    .status-panel {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .timer-value {
+        font-size: 1.65rem;
+    }
+
+    .touch-controls {
+        display: flex;
+    }
+
+    .app-footer {
+        font-size: 0.74rem;
+    }
+}

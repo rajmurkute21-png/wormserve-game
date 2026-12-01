@@ -1,60 +1,178 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wormsurve - Worm Survival</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Wormsurve — Modern Arcade Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-
-    <main class="game-container">
-
-        <header>
-            <h1>WORMSURVE</h1>
-            <p>Worm Survival • Queue (FIFO)</p>
-        </header>
-
-        <section class="game-layout">
-
-            <div class="board-section">
-                <canvas id="gameCanvas"
-                    width="600" height="360">
-                </canvas>
-
-                <div class="controls">
-                    <button id="startBtn">START GAME</button>
-                    <button id="restartBtn">RESTART</button>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <circle cx="6" cy="15" r="3" fill="#FFD84D"/>
+                        <circle cx="12" cy="12" r="3.2" fill="#FF8B35"/>
+                        <circle cx="18" cy="9" r="3.5" fill="#FF465A"/>
+                        <circle cx="19" cy="8" r="0.9" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>WORMSURVE</h1>
+                    <p class="brand-subtitle">Worm Survival • FIFO Queue</p>
                 </div>
             </div>
 
-            <aside class="status">
-                <h2>STATUS</h2>
+            <div class="header-actions">
+                <span class="mode-badge" id="modeBadge">
+                    <span class="mode-dot" aria-hidden="true"></span>
+                    60s Survival
+                </span>
 
-                <div class="timer">
-                    <span id="timer">01:00</span>
+                <button type="button" class="btn btn-icon" id="soundToggleBtn" aria-pressed="true" aria-label="Toggle sound">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span id="soundLabel">Sound On</span>
+                </button>
+
+                <button type="button" class="btn btn-icon" id="settingsBtn" aria-label="Open settings">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="game-layout">
+            <section class="board-panel" aria-label="Game Arena">
+                <div class="canvas-wrapper">
+                    <canvas id="gameCanvas" width="600" height="360"></canvas>
+
+                    <div class="board-overlay" id="startOverlay">
+                        <span class="overlay-badge" id="overlayBadge">FIFO QUEUE ARCADE</span>
+                        <h2 class="overlay-title" id="overlayTitle">WORMSURVE</h2>
+                        <p class="overlay-desc" id="overlayDesc">
+                            Collect glowing food to grow your worm, dodge dynamic walls, and survive for 60 seconds.
+                        </p>
+                        <div class="overlay-actions">
+                            <button type="button" class="btn btn-primary" id="overlayStartBtn">START GAME</button>
+                        </div>
+                    </div>
                 </div>
 
-                <p>Balls: <span id="score">0</span></p>
-                <p>Length: <span id="length">5</span></p>
-                <p>Walls: <span id="walls">0</span></p>
+                <div class="board-controls">
+                    <button type="button" class="btn btn-primary" id="startBtn">START GAME</button>
+                    <button type="button" class="btn btn-secondary" id="restartBtn">RESTART</button>
+                </div>
 
-                <h3>BODY QUEUE (FIFO)</h3>
-                <div id="queue">TAIL → BODY → HEAD</div>
+                <div class="touch-controls" id="touchControls" aria-label="Touch directional pad">
+                    <div class="dpad">
+                        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
+                        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
+                        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
+                        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
+                    </div>
+                </div>
+            </section>
 
-                <p id="message">Press START GAME to play!</p>
+            <aside class="status-panel" aria-label="Live Status and FIFO Queue">
+                <div class="panel-heading">
+                    <span>Live Status</span>
+                    <span>Arena 20×12</span>
+                </div>
+
+                <div class="timer-card">
+                    <span class="timer-label">Survival Timer</span>
+                    <span class="timer-value" id="timer">01:00</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Food / Score</span>
+                        <span class="stat-value accent-yellow" id="score">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Best Score</span>
+                        <span class="stat-value accent-green" id="bestScore">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Worm Length</span>
+                        <span class="stat-value accent-orange" id="length">5</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Obstacles</span>
+                        <span class="stat-value accent-red" id="walls">0</span>
+                    </div>
+                </div>
+
+                <p class="status-message" id="message">Press START GAME to play!</p>
+
+                <div class="queue-section">
+                    <div class="panel-heading">
+                        <span>Body Queue (FIFO)</span>
+                        <span>O(1)</span>
+                    </div>
+
+                    <div class="queue-ops">
+                        <span class="op-pill" id="queueDequeueOp">DEQUEUE (Tail)</span>
+                        <span class="op-pill" id="queueEnqueueOp">ENQUEUE (Head)</span>
+                    </div>
+
+                    <div class="queue-track" id="queue" aria-live="polite"></div>
+
+                    <div class="queue-legend">
+                        <span>FRONT (Oldest Tail)</span>
+                        <span>REAR (Newest Head)</span>
+                    </div>
+                </div>
             </aside>
+        </main>
 
-        </section>
-
-        <footer>
-            Use arrow keys or WASD to control your worm.
-            Collect food and avoid walls!
+        <footer class="app-footer">
+            Use <span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">WASD</span> to steer • Collect food &amp; avoid walls
         </footer>
+    </div>
 
-    </main>
+    <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="settingsTitle">Game Settings</h2>
+                <button type="button" class="btn btn-icon" id="closeSettingsBtn" aria-label="Close settings">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-row">
+                    <span>Game Mode</span>
+                    <select id="modeSelect" aria-label="Game Mode">
+                        <option value="survival">60s Survival</option>
+                        <option value="endless">Endless Survival</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <span>Speed / Difficulty</span>
+                    <select id="difficultySelect" aria-label="Difficulty">
+                        <option value="easy">Chill (Slow)</option>
+                        <option value="normal" selected>Arcade Standard</option>
+                        <option value="turbo">Turbo (Fast)</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <span>Background Music</span>
+                    <input type="checkbox" id="musicToggle" aria-label="Background Music">
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <script src="game.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

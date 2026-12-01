@@ -1,0 +1,14 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node / Build (if any local tooling used)
+node_modules/
+dist/
+.vercel/
